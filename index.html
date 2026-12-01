@@ -927,6 +927,13 @@ window.addEventListener('orientationchange', function(){ setTimeout(setAppHeight
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <select id="filter-com" style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-size:11px;outline:none;" onchange="onClFilterChange()"><option value="">— Sélectionner un commercial —</option></select>
         <input type="text" id="filter-quartier" placeholder="🏘️ Quartier…" style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-size:11px;outline:none;width:130px;" oninput="dRender('onClFilterChange')">
+        <!-- ── VOLET 101 ── clients ayant reçu des mises importées depuis Excel -->
+        <select id="filter-import" onchange="onClFilterChange()" title="Mises (paiements) reportées par import Excel"
+          style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-size:11px;outline:none;">
+          <option value="">📥 Mises importées : tous</option>
+          <option value="avec">📥 Avec mises importées (Excel)</option>
+          <option value="sans">Sans mise importée</option>
+        </select>
         <button class="btn btn-ghost btn-sm" onclick="printClients()">🖨️ Imprimer</button>
         <button class="btn btn-ghost btn-sm" onclick="exportListeClientsExcel()">📊 Exporter (Excel)</button>
         <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin:0;">📥 Importer Excel/CSV<input type="file" id="import-file" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleImport(event)"></label>
