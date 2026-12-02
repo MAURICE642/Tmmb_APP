@@ -934,6 +934,14 @@ window.addEventListener('orientationchange', function(){ setTimeout(setAppHeight
           <option value="avec">📥 Avec mises importées (Excel)</option>
           <option value="sans">Sans mise importée</option>
         </select>
+        <!-- ── VOLET 108 ── filtre contrat défini / à définir -->
+        <select id="filter-contrat" onchange="onClFilterChange()" title="Contrat défini ou « À définir »"
+          style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-size:11px;outline:none;">
+          <option value="">📋 Contrat : tous</option>
+          <option value="defini">✅ Contrat défini</option>
+          <option value="adefinir">❓ Contrat à définir</option>
+          <option value="adefinir0">❓ À définir et montant 0 FCFA</option>
+        </select>
         <button class="btn btn-ghost btn-sm" onclick="printClients()">🖨️ Imprimer</button>
         <button class="btn btn-ghost btn-sm" onclick="exportListeClientsExcel()">📊 Exporter (Excel)</button>
         <!-- ── VOLET 106 ── nettoyage des doublons créés par un import (admin) -->
