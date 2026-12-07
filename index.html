@@ -1034,6 +1034,8 @@ window.addEventListener('orientationchange', function(){ setTimeout(setAppHeight
       </span>
       <button class="btn btn-sm no-print" style="margin-left:auto;background:rgba(100,160,247,0.15);color:#64a0f7;border:1px solid rgba(100,160,247,0.4);font-weight:700;" onclick="ouvrirRapportControle()">📊 Rapport de contrôle</button>
       <button class="btn btn-sm btn-ghost no-print" onclick="ouvrirRapportsEnregistres()">📁 Rapports enregistrés</button>
+      <!-- ── VOLET 111 ── corrige rétroactivement les niveaux figés au contrôle (admin) -->
+      <button class="btn btn-sm btn-ghost no-print" id="btn-recalc-niveaux" style="display:none;" onclick="ouvrirRecalculNiveaux()">🔧 Recalculer niveaux</button>
       <!-- ── VOLET 98 ── imprime la liste affichée, avec ses filtres -->
       <button class="btn btn-sm btn-print no-print" onclick="imprimerListeControle()" title="Imprimer exactement la liste affichée (onglet et filtres en cours)">🖨️ Imprimer la liste</button>
     </div>
@@ -2873,6 +2875,31 @@ window.addEventListener('orientationchange', function(){ setTimeout(setAppHeight
     <div class="ma">
       <button class="btn btn-ghost" onclick="closeM('m-doublons')">Fermer</button>
       <button class="btn" style="background:var(--danger);color:#fff;" onclick="supprimerDoublonsImport()">🗑 Supprimer la sélection</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── VOLET 111 ── Recalcul rétroactif des niveaux figés au contrôle -->
+<div class="mo" id="m-recalc-niveaux">
+  <div class="md" style="max-width:1000px;width:96vw;">
+    <div class="md-title">🔧 Recalculer les niveaux de contrôle (veille)</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5;">
+      Corrige les contrôles déjà enregistrés dont le <b>niveau de l'application</b> figé incluait encore un versement fait <b>le jour même du contrôle</b>.
+      Le niveau correct retenu est celui de la <b>veille</b> du contrôle. Seul le contrôle <b>actuellement actif</b> de chaque client est corrigé — l'historique des contrôles déjà remplacés n'est pas retouché.
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="btn btn-sm btn-primary" onclick="analyserRecalculNiveaux()">🔎 Analyser les contrôles enregistrés</button>
+      <label style="font-size:12px;cursor:pointer;"><input type="checkbox" id="rcn-tout" onchange="rcnToutCocher(this.checked)"> Tout cocher</label>
+      <span id="rcn-resume" style="font-size:12.5px;"></span>
+    </div>
+    <div style="max-height:55vh;overflow:auto;border:1px solid var(--border);border-radius:8px;">
+      <table style="width:100%;font-size:11.5px;"><thead><tr>
+        <th></th><th>Client</th><th>Commercial</th><th>Date du contrôle</th><th>Ancien niveau</th><th>Nouveau niveau (veille)</th><th>Écart recalculé</th>
+      </tr></thead><tbody id="tb-recalc-niveaux"><tr><td colspan="7" class="emp">Cliquez « Analyser » pour commencer.</td></tr></tbody></table>
+    </div>
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="closeM('m-recalc-niveaux')">Fermer</button>
+      <button class="btn" style="background:var(--accent);color:#fff;" onclick="appliquerRecalculNiveaux()">✅ Appliquer la correction à la sélection</button>
     </div>
   </div>
 </div>
