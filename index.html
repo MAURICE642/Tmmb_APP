@@ -27,6 +27,26 @@
   document.addEventListener('DOMContentLoaded', _majBoutonTheme);
 })();
 </script>
+<!-- ══ VOLET 113 ══ Apparence définie par l'admin (fond + thème par défaut +
+     animations). Appliqué le plus tôt possible via le cache local, pour
+     limiter le clignotement — mais le fond (couleur/dégradé/image) n'est
+     posé qu'après le chargement du <body> (app.js, _apparenceAppliquer),
+     car document.body n'existe pas encore ici. Seule la classe qui coupe
+     les animations peut être posée dès maintenant sur <html>. Ne touche
+     jamais au thème déjà choisi par l'utilisateur (mmb_theme, VOLET 68). -->
+<script>
+(function(){
+  try{
+    var c = JSON.parse(localStorage.getItem('mmb_apparence_cfg')||'null');
+    if(c){
+      if(c.animations === false) document.documentElement.classList.add('v113-anim-off');
+      if(c.themeDefaut && !localStorage.getItem('mmb_theme')){
+        if(c.themeDefaut === 'clair') document.documentElement.setAttribute('data-theme','light');
+      }
+    }
+  }catch(e){}
+})();
+</script>
 <!-- CSP : 'unsafe-inline' est nécessaire sur script-src/style-src car l'app
      utilise ~460 attributs onclick/onchange/oninput et des style="" inline.
      Retirer 'unsafe-inline' casserait l'app entière ; ça demanderait de migrer
@@ -4613,6 +4633,33 @@ body.param-sans-guide #nav-guide, body.param-sans-guide #btn-aide, body.param-sa
   #sa-contenu table.sa-t-mvts td:nth-child(5)::before{ content:"Par"; }
   #sa-contenu table.sa-t-mvts td:nth-child(1){ order:3; } #sa-contenu table.sa-t-mvts td:nth-child(5){ order:4; }
 }
+</style>
+
+<!-- ══ VOLET 113 ══ Apparence (admin) : fond personnalisé, thème par défaut,
+     animations douces. Bloc ADDITIF uniquement : aucune règle existante
+     n'est modifiée ni supprimée. Tout est désactivable d'un coup par
+     l'admin (classe .v113-anim-off sur <html>, voir app.js
+     _apparenceAppliquer) pour les terminaux plus anciens du parc. -->
+<style id="v113-styles">
+html.v113-anim-off *, html.v113-anim-off *::before, html.v113-anim-off *::after{
+  transition:none!important; animation:none!important;
+}
+@keyframes v113Apparition{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+.page.active{ animation: v113Apparition .22s ease; }
+.btn{ transition: transform .12s ease, box-shadow .15s ease; }
+.btn:active{ transform: scale(0.97); }
+.nav-item{ transition: background-color .15s ease, color .15s ease, transform .15s ease; }
+.nav-item:hover{ transform: translateX(2px); }
+.kpi-card{ transition: transform .18s ease, box-shadow .18s ease; }
+.kpi-card:hover{ transform: translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
+.tw tbody tr{ transition: background-color .12s ease; }
+.appar-swatch{ display:inline-block; width:30px; height:30px; border-radius:50%; cursor:pointer; border:2px solid transparent; margin:0 6px 6px 0; vertical-align:middle; transition: transform .12s ease, border-color .12s ease; }
+.appar-swatch:hover{ transform:scale(1.1); }
+.appar-swatch.choisi{ border-color: var(--text,#1a1a1a); }
+.appar-grad{ display:inline-block; width:50px; height:30px; border-radius:6px; cursor:pointer; border:2px solid transparent; margin:0 6px 6px 0; vertical-align:middle; transition: transform .12s ease, border-color .12s ease; }
+.appar-grad:hover{ transform:scale(1.06); }
+.appar-grad.choisi{ border-color: var(--text,#1a1a1a); }
+.appar-ligne{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-bottom:4px; }
 </style>
 <script type="module" src="app.min.js"></script>
 </body>
